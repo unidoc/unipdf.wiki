@@ -25,6 +25,7 @@ Overview:
 * [16. Error handling - don't panic](#16-error-handling---dont-panic)
 * [17. Variable declarations](#17-variable-declarations)
 * [18. Avoid unnecessary dependencies](#18-avoid-unnecessary-dependencies)
+* [19. Import group styles](#19-import-group-styles)
 
 
 ## 1. Follow recommended best practices
@@ -445,5 +446,37 @@ if condition {
 ## 18. Avoid unnecessary dependencies.
 
 Dependencies can be very useful, while they can also be a burden and require updating and testing to ensure non-regression. Thus, we generally prefer to avoid dependencies for any minimal tasks. As a rule of thumb that could mean 500+ lines of unidoc code although that is up for discussion for each case.
+
+## 19. Import group styles.
+
+The style used in imports for consistency is:
+```go
+import (
+    // standard library imports
+
+    // external dependency imports
+
+    // unipdf public imports
+
+    // unipdf internal imports
+)
+```
+
+For example:
+```go
+import (
+	"errors"
+	"io/ioutil"
+	"strings"
+
+	"golang.org/x/text/unicode/norm"
+
+	"github.com/unidoc/unipdf/v3/common"
+	"github.com/unidoc/unipdf/v3/core"
+
+	"github.com/unidoc/unipdf/v3/internal/textencoding"
+	"github.com/unidoc/unipdf/v3/model/internal/fonts"
+)
+```
 
 
