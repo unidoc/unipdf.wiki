@@ -485,24 +485,7 @@ import (
 Blank lines can be great to separate logic, but they should not be used randomly.
 Examples:
 
-1. Blank lines should not appear
-- at top of a block following the curly bracked {, i.e. should not see
-```go
-func x() {
-
-    return
-}
-```
-or
-```go
-func x() {
-    if 2 > 1 {
-
-        return
-    }
-}
-```
-But rather
+1. Blank lines should not appear- at top of a block.  Prefer
 ```go
 func x() {
     return
@@ -516,14 +499,60 @@ func x() {
     }
 }
 ```
+rather than (bad)
 
-2. Blank lines are great to separate logic within long blocks e.g.
+```go
+func x() {
+
+    return
+}
+
+// or
+
+func x() {
+    if 2 > 1 {
+
+        return
+    }
+}
+```
+
+2. Blank lines should not appear at bottom of blocks.
+Prefer
+```go
+func negative(x float64) {
+    return -x
+}
+
+func redundant() {
+    if 3 < 4 {
+        fmt.Printf("Great\n")
+    }
+}
+```
+over
+```go
+func negative(x float64) {
+    return -x
+
+}
+
+func redundant() {
+    if 3 < 4 {
+        fmt.Printf("Great\n")
+
+    }
+}
+```
+
+
+3. Blank lines are great to separate logic within long blocks e.g.
 ```go
 if condition1 {
     // many lines of code ...
 }
 
-if condition {
+if condition2 {
     // many lines of code ...
 }
 ```
