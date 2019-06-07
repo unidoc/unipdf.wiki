@@ -26,6 +26,7 @@ Overview:
 * [17. Variable declarations](#17-variable-declarations)
 * [18. Avoid unnecessary dependencies](#18-avoid-unnecessary-dependencies)
 * [19. Import group styles](#19-import-group-styles)
+* [20. Blank lines](#20-blank-lines)
 
 
 ## 1. Follow recommended best practices
@@ -479,4 +480,50 @@ import (
 )
 ```
 
+## 20. Blank lines.
 
+Blank lines can be great to separate logic, but they should not be used randomly.
+Examples:
+
+1. Blank lines should not appear
+- at top of a block following the curly bracked {, i.e. should not see
+```go
+func x() {
+
+    return
+}
+```
+or
+```go
+func x() {
+    if 2 > 1 {
+
+        return
+    }
+}
+```
+But rather
+```go
+func x() {
+    return
+}
+
+// and
+
+func x() {
+    if 2 > 1 {
+        return
+    }
+}
+```
+
+2. Blank lines are great to separate logic within long blocks e.g.
+```go
+if condition1 {
+    // many lines of code ...
+}
+
+if condition {
+    // many lines of code ...
+}
+```
