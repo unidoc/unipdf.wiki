@@ -27,6 +27,7 @@ Overview:
 * [18. Avoid unnecessary dependencies](#18-avoid-unnecessary-dependencies)
 * [19. Import group styles](#19-import-group-styles)
 * [20. Blank lines](#20-blank-lines)
+* [21. No naked returns](#21-no-naked-returns)
 
 
 ## 1. Follow recommended best practices
@@ -554,5 +555,24 @@ if condition1 {
 
 if condition2 {
     // many lines of code ...
+}
+```
+
+## 21. No naked returns.
+
+Named returns can be fine for making the meaning of the return values explicit.
+However, using them with a naked return makes the return statement less explicit.
+Prefer:
+```go
+func x() (err error) {
+    return err
+}
+```
+
+over
+
+```go
+func x() (err error) {
+    return
 }
 ```
