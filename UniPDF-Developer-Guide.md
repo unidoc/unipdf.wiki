@@ -560,8 +560,11 @@ if condition2 {
 
 ## 21. No naked returns.
 
-Named returns can be fine for making the meaning of the return values explicit.
+Named returns are great to indicate the meaning of the return values.  Especially if there are more
+than 2 return values or if the name of the function does not indicate what it returns.
+
 However, using them with a naked return makes the return statement less explicit.
+
 Prefer:
 ```go
 func x() (err error) {
