@@ -28,6 +28,9 @@ Overview:
 * [19. Import group styles](#19-import-group-styles)
 * [20. Blank lines](#20-blank-lines)
 * [21. No naked returns](#21-no-naked-returns)
+* [22. Section comments](#22-section-comments)
+* [23. Package naming guidelines](#23-package-naming-guidelines)
+* [24. Avoid package aliases in imports](#24-avoid-package-aliases-in-imports)
 
 
 ## 1. Follow recommended best practices
@@ -579,3 +582,99 @@ func x() (err error) {
     return
 }
 ```
+
+## 22. Section comments.
+Section comments are comments that denote a section within a Go source code file.  They typically come before a series of related declarations or functions.
+
+Those should be declared starting with an empty line, and one line with just `//` then the comment describing the section/group and another `//` followed by an empty line.
+
+The section comment itself is typically a title and does not need to end with a period.
+
+Example:
+```go
+// Context defines operations for rendering to a particular target.
+type Context interface {
+	//
+	// Graphics state operations
+	//
+
+	// Push adds the current context state on the stack.
+	Push()
+
+	// Pop removes the most recent context state from the stack.
+	Pop()
+
+	//
+	// Matrix operations
+	//
+
+	// Matrix returns the current transformation matrix.
+	Matrix() transform.Matrix
+
+	// SetMatrix modifies the transformation matrix.
+	SetMatrix(m transform.Matrix)
+```
+
+If the section comment follows an opening bracket, a newline before can be omitted:
+```go
+switch op.Operand {
+	//
+	// Graphics stage operators
+	//
+
+	// Push current graphics state to the stack.
+	case "q":
+		ctx.Push()
+	// Pop graphics state from the stack.
+	case "Q":
+		ctx.Pop()
+```
+
+## 23. Package naming guidelines.
+Package names are important for at least 2 reasons:
+- They are the first thing that the user sees when encountering a package
+- They are the text that the user needs to type every time when they use the package
+
+Therefore:
+- They should give some context about what the package contains.
+- They should not be too short or generic that they conflict with variable names or that it is likely that there are many packages with the same name.
+- Since the namespace is only double layered, i.e. `package.Export`, it makes sense that the user should get some idea of the context from the package name.
+- Package names should not be too cumbersome that users would want to use package aliases.
+
+In general, package naming is nontrivial and those only serve as guidelines, whereas a good package name comes from insight as well.
+
+## 24. Avoid package aliases in imports.
+This expands upon the previous section.
+
+Avoid using package aliases in imports when importing packages with exactly the same name.
+E.g. only in cases such as:
+```go
+import (
+  aimage "a/image"
+  bimage "b/image"
+)
+```
+would be acceptable.  If package under `a/image` was considered more default or more used, it would be recommended to do
+```go
+import (
+  "a/image"
+  bimage "b/image"
+)
+```
+
+Generally, prefer
+```go
+import (
+  "f/somepackage"
+)
+```
+over
+```go
+import (
+  somepkg "f/somepackage"
+)
+```
+
+We should rather create package names that are nice to import and use.
+
+In the unlikely case that an external dependency package has a really generic name that conflicts with many variables in our code, we may consider a type alias.  Or if it has a really bad name that says nothing about the package contents (although, I doubt we would ever use such a package).
